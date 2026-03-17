@@ -15,15 +15,19 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0")   // wants okhttp:3.14.9 -> resolved to 4.8.0
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0") // wants okhttp:4.12.0 -> downgraded to 4.8.0
 
+    api(libs.slf4j.api)
+
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     testImplementation(libs.junit.jupiter.engine)
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
-    // TODO Task 2: Experiment with api vs implementation vs testImplementation vs runtimeOnly.
-    //  1. Change "implementation" to "api" for okhttp. What will be changed? Verify this by hand
-    //  2. Try moving retrofit to "runtimeOnly". What happens at compile time? At runtime?
+    // TODO Task 2: Understand api vs implementation vs runtimeOnly using the logger example above.
+    //  Exercises:
+    //  1. Change slf4j-api from "api" to "implementation". What will happen? Verify your guess.
+    //  2. Move logback-classic in "app" from "runtimeOnly" to "implementation".
+    //     Does it still compile and run? What is the downside of doing this?
     //  3. What is the difference between "testImplementation" and "testRuntimeOnly"?
-    //     Try moving junit-jupiter-engine to testRuntimeOnly — do tests still compile? Still run?
+    //     Try moving junit-jupiter-engine to testImplementation — does anything change?
     //  Hint: run ./gradlew :library:dependencies --configuration runtimeClasspath
     //     vs ./gradlew :library:dependencies --configuration compileClasspath to see the difference.
 }
