@@ -48,6 +48,7 @@ abstract class ListDependenciesTask : DefaultTask() {
 tasks.register<ListDependenciesTask>("listDependencies") {
     description = "Lists all dependencies grouped by subproject (3 levels: subproject -> dependency -> transitive)"
     group = "help"
+    println("Configuration of listDependencies")
 
     val names = mutableListOf<String>()
     val results = mutableMapOf<String, Provider<ResolvedComponentResult>>()
@@ -71,6 +72,7 @@ tasks.register<ListDependenciesTask>("listDependencies") {
 tasks.register("listDependenciesSimple") {
     description = "Lists all dependencies grouped by subproject (simple version, not configuration-cache compatible)"
     group = "help"
+    println("Configuration of listDependenciesSimple")
 
     doLast {
         fun formatDependency(dep: ResolvedDependencyResult): String {
@@ -117,6 +119,7 @@ val dependencyReportFile = layout.buildDirectory.file("reports/dependencies.txt"
 tasks.register("collectDependencies") {
     description = "Collects dependency information into a file"
     group = "help"
+    println("Configuration of collectDependencies")
 
     val outputFile = dependencyReportFile
     outputs.file(outputFile)
@@ -170,11 +173,44 @@ tasks.register("collectDependencies") {
 tasks.register("printDependencies") {
     description = "Prints the dependency report collected by collectDependencies"
     group = "help"
+    println("Configuration of printDependencies")
 
     dependsOn(tasks.named("collectDependencies"))
     val inputFile = dependencyReportFile
 
     doLast {
         print(inputFile.get().asFile.readText())
+    }
+}
+
+tasks.findByName("help")?.apply {
+    println("Add dependency on listDependencies")
+    dependsOn("listDependencies")
+}
+
+// Demo: execution order of configuration, doFirst, doLast, and task dependencies
+val taskA = tasks.register("taskA") {
+    println("[taskA] configuration")
+
+    doFirst {
+        println("[taskA] doFirst")
+    }
+
+    doLast {
+        println("[taskA] doLast")
+    }
+}
+
+tasks.register("taskB") {
+    println("[taskB] configuration")
+
+    dependsOn(taskA)
+
+    doFirst {
+        println("[taskB] doFirst")
+    }
+
+    doLast {
+        println("[taskB] doLast")
     }
 }
