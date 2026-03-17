@@ -110,3 +110,71 @@ tasks.register("listDependenciesSimple") {
         }
     }
 }
+
+// Version 3: Two dependent tasks — collectDependencies writes to a file, printDependencies reads and prints it
+val dependencyReportFile = layout.buildDirectory.file("reports/dependencies.txt")
+
+tasks.register("collectDependencies") {
+    description = "Collects dependency information into a file"
+    group = "help"
+
+    val outputFile = dependencyReportFile
+    outputs.file(outputFile)
+
+    doLast {
+        fun formatDependency(dep: ResolvedDependencyResult): String {
+            val requested = dep.requested
+            val resolved = dep.selected.moduleVersion
+            if (requested is ModuleComponentSelector) {
+                val requestedVersion = requested.version
+                val resolvedVersion = resolved?.version
+                if (requestedVersion != resolvedVersion) {
+                    return "${requested.group}:${requested.module}:$requestedVersion -> $resolvedVersion"
+                }
+            }
+            return resolved.toString()
+        }
+
+        val report = buildString {
+            subprojects.forEach { subproject ->
+                val runtimeClasspath = subproject.configurations.findByName("runtimeClasspath")
+                    ?: return@forEach
+
+                appendLine(subproject.name)
+
+                val root = runtimeClasspath.incoming.resolutionResult.root
+
+                root.dependencies
+                    .filterIsInstance<ResolvedDependencyResult>()
+                    .forEach { directDep ->
+                        appendLine("    ${formatDependency(directDep)}")
+
+                        directDep.selected.dependencies
+                            .filterIsInstance<ResolvedDependencyResult>()
+                            .forEach { transitiveDep ->
+                                appendLine("        ${formatDependency(transitiveDep)}")
+                            }
+                    }
+
+                appendLine()
+            }
+        }
+
+        outputFile.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText(report)
+        }
+    }
+}
+
+tasks.register("printDependencies") {
+    description = "Prints the dependency report collected by collectDependencies"
+    group = "help"
+
+    dependsOn(tasks.named("collectDependencies"))
+    val inputFile = dependencyReportFile
+
+    doLast {
+        print(inputFile.get().asFile.readText())
+    }
+}
