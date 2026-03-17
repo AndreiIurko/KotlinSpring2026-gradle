@@ -1,3 +1,12 @@
+// apply false — declares the plugin version for the whole build,
+// but does NOT apply it to the root project.
+// Subprojects can then apply it without specifying a version.
+plugins {
+    alias(libs.plugins.kotlin.jvm) apply false
+    // Compare with: alias(libs.plugins.kotlin.jvm) — this would apply Kotlin
+    // to the root project too, which makes no sense here since root has no source code.
+}
+
 abstract class ListDependenciesTask : DefaultTask() {
 
     @get:Input
