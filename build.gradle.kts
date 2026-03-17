@@ -197,6 +197,16 @@ tasks.findByName("help")?.apply {
     dependsOn("listDependencies")
 }
 
+// TODO Task 3: Create a "countLinesOfCode" task that counts lines of .kt and .java files
+//  (count any non-empty line as code) per subproject and writes the result to build/reports/loc.txt.
+//  Requirements:
+//  - After implementing, run the task twice — the second run should say "UP-TO-DATE"
+//  - Modify a source file and run again — it should re-execute
+//  This demonstrates Gradle's incremental build: tasks with proper inputs/outputs are skipped
+//  when nothing changed.
+
+// TODO Task 5: Make listDependenciesSimple configuration-cache compatible WITHOUT using an abstract class
+
 // Demo: execution order of configuration, doFirst, doLast, and task dependencies
 val taskA = tasks.register("taskA") {
     println("[taskA] configuration")

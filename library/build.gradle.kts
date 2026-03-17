@@ -18,6 +18,14 @@ dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     testImplementation(libs.junit.jupiter.engine)
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    // TODO Task 2: Experiment with api vs implementation vs testImplementation vs runtimeOnly.
+    //  1. Change "implementation" to "api" for okhttp. What will be changed? Verify this by hand
+    //  2. Try moving retrofit to "runtimeOnly". What happens at compile time? At runtime?
+    //  3. What is the difference between "testImplementation" and "testRuntimeOnly"?
+    //     Try moving junit-jupiter-engine to testRuntimeOnly — do tests still compile? Still run?
+    //  Hint: run ./gradlew :library:dependencies --configuration runtimeClasspath
+    //     vs ./gradlew :library:dependencies --configuration compileClasspath to see the difference.
 }
 
 java {

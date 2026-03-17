@@ -18,3 +18,7 @@ java {
 tasks.named<Test>("test") {
     useJUnitPlatform()
 }
+
+// TODO Task 4: Create a convention plugin in buildSrc to eliminate duplication.
+//  Notice how java.toolchain, test config, and repositories are repeated across subprojects.
+//  The goal: each subproject's build.gradle.kts should only contain what is unique to it.
