@@ -67,3 +67,46 @@ tasks.register<ListDependenciesTask>("listDependencies") {
         resolutionResults.put(name, provider)
     }
 }
+
+tasks.register("listDependenciesSimple") {
+    description = "Lists all dependencies grouped by subproject (simple version, not configuration-cache compatible)"
+    group = "help"
+
+    doLast {
+        fun formatDependency(dep: ResolvedDependencyResult): String {
+            val requested = dep.requested
+            val resolved = dep.selected.moduleVersion
+            if (requested is ModuleComponentSelector) {
+                val requestedVersion = requested.version
+                val resolvedVersion = resolved?.version
+                if (requestedVersion != resolvedVersion) {
+                    return "${requested.group}:${requested.module}:$requestedVersion -> $resolvedVersion"
+                }
+            }
+            return resolved.toString()
+        }
+
+        subprojects.forEach { subproject ->
+            val runtimeClasspath = subproject.configurations.findByName("runtimeClasspath")
+                ?: return@forEach
+
+            println(subproject.name)
+
+            val root = runtimeClasspath.incoming.resolutionResult.root
+
+            root.dependencies
+                .filterIsInstance<ResolvedDependencyResult>()
+                .forEach { directDep ->
+                    println("    ${formatDependency(directDep)}")
+
+                    directDep.selected.dependencies
+                        .filterIsInstance<ResolvedDependencyResult>()
+                        .forEach { transitiveDep ->
+                            println("        ${formatDependency(transitiveDep)}")
+                        }
+                }
+
+            println()
+        }
+    }
+}
