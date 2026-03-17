@@ -13,3 +13,5 @@ build/
 # Kotlin
 *.class
 .kotlin/
+
+.claude

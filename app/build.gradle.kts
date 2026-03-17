@@ -3,10 +3,6 @@ plugins {
     application
 }
 
-repositories {
-    mavenCentral()
-}
-
 dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
 
@@ -16,6 +12,7 @@ dependencies {
 
     implementation(project(":utilities"))
     implementation(libs.guava)
+    implementation("com.example:lib")
 }
 
 java {

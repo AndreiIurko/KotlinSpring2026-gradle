@@ -3,10 +3,6 @@ plugins {
     `java-library`
 }
 
-repositories {
-    mavenCentral()
-}
-
 dependencies {
     implementation("com.squareup.okhttp3:okhttp") {
         version {
