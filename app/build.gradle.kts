@@ -16,7 +16,7 @@ dependencies {
 
     implementation(project(":utilities"))
     implementation(libs.guava)                 // your code calls Guava's classes
-    implementation("com.example:lib")          // substituted with local shared-library via includeBuild
+//.    implementation("com.example:lib")          // substituted with local shared-library via includeBuild
     
     runtimeOnly(libs.logback.classic)
 }

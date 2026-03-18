@@ -24,8 +24,8 @@ include("app", "library", "utilities")
 //  Make "library" and "utilities" depend on it.
 //  Verify that "app" can use the data class transitively.
 
-includeBuild("../shared-library") {
-    dependencySubstitution {
-        substitute(module("com.example:lib")).using(project(":lib"))
-    }
-}
+//includeBuild("../shared-library") {
+//    dependencySubstitution {
+//        substitute(module("com.example:lib")).using(project(":lib"))
+//    }
+//}

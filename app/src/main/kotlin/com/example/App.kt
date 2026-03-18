@@ -1,7 +1,7 @@
 package com.example
 
 import com.example.utilities.Formatter
-import com.example.shared.Library
+//import com.example.shared.Library
 
 class App {
     val greeting: String
@@ -10,5 +10,5 @@ class App {
 
 fun main() {
     println(App().greeting)
-    println("Shared library works: ${Library().someLibraryMethod()}")
+    //println("Shared library works: ${Library().someLibraryMethod()}")
 }
